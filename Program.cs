@@ -6,14 +6,14 @@ using OllamaSharp;
 
 var client = new OllamaApiClient("http://localhost:11434", "qwen3:8b");
 
-var chatClient = new ChatClientAgent(
+var agent = new ChatClientAgent(
     chatClient: client,
     instructions:"Sei un assistente utile e conciso che parla in italiano",
     tools: [AIFunctionFactory.Create(RandomNumber), AIFunctionFactory.Create(WeatherTool.GetWeather)],
     name: "OllamaAgent"
-    );
-
-var agent = chatClient.AsBuilder().Use(FunctionCallMiddleware).Build();
+    ).AsBuilder()
+    .Use(FunctionCallMiddleware)
+    .Build();
 
 Console.WriteLine("Parla con Ollama (scrivi 'exit' per uscire)");
 while (true)
